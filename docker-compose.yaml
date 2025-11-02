@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  consul:
+    image: consul:1.15
+    ports:
+      - "8500:8500"
+      - "8600:8600/udp"
+    command: ["agent", "-dev", "-client=0.0.0.0"]
+
+  # user-service:
+  #   build: ./user-service
+  #   container_name: user_service
+  #   environment:
+  #     SERVICE_NAME: user-service
+  #     SERVICE_HOST: user-service
+  #     SERVICE_PORT: 3001
+  #     CONSUL_HOST: consul
+  #     CONSUL_PORT: 8500
+  #   ports:
+  #     - "3001:3001"
+  #   depends_on:
+  #     - consul
+
+  # order-service:
+  #   build: ./order-service
+  #   container_name: order-service
+  #   environment:
+  #     SERVICE_NAME: order-service
+  #     SERVICE_HOST: order-service
+  #     SERVICE_PORT: 3002
+  #     CONSUL_HOST: consul
+  #     CONSUL_PORT: 8500
+  #   ports:
+  #     - "3002:3002"
+  #   depends_on:
+  #     - consul
+  #     - user-service
